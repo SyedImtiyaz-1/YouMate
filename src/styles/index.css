@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    @apply w-2 bg-bg_secondary rounded-lg
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-primary_1/50 rounded-lg hover:bg-primary_1/70 transition-colors
+}
+
+body {
+    @apply bg-bg_primary text-text_color text-base font-sans
+}
+
+/* Modern glassmorphism effect */
+.glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10
+}
+
+/* Smooth transitions */
+* {
+    @apply transition-all duration-200
+}
+
+.text-gradient {
+    @apply bg-gradient-to-r from-primary_1 via-accent to-primary_2;
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.btn-basic {
+    @apply px-6 py-3 font-semibold border border-primary_1/30 rounded-xl relative overflow-hidden flex justify-center items-center min-w-[120px] bg-gradient-to-r from-primary_1/10 to-primary_2/10 hover:from-primary_1/20 hover:to-primary_2/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary_1/25
+}
+
+.sidebar-link {
+    @apply flex gap-4 items-center px-4 py-3 rounded-xl relative transition-all duration-300 hover:bg-primary_1/10 backdrop-blur-sm border border-transparent hover:border-primary_1/30
+}
+
+.sidebar-link svg {
+    @apply text-primary_2 transition-colors duration-300
+}
+
+.sidebar-link.active-link {
+    @apply bg-gradient-to-r from-primary_1/20 to-primary_2/20 border-primary_1/50 shadow-lg shadow-primary_1/25
+}
+
+.sidebar-link.active-link svg,
+.sidebar-link:hover svg {
+    @apply text-primary_1;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* loader css styls */
+
+.loader-container {
+    @apply overflow-hidden bg-[#151515]
+}
+
+@keyframes leftToRight {
+    0% {
+        transform: translateX(-100%)
+    }
+
+    100% {
+        transform: translateX(100%)
+    }
+}
+
+
+.inner-loader {
+    @apply h-full;
+    background: linear-gradient(to right, transparent, #3b3b3b, transparent);
+    animation: leftToRight 1s linear infinite;
+}
